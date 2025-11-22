@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulador de Producción Óptima</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <header>
+        <h1>Simulador de Producción Óptima</h1>
+        <p>Método Simplex de Programación Lineal para Maximizar Ganancias</p>
+    </header>
+    <main>
+        <form id="data-form">
+            <h2>Ingrese los datos del problema</h2>
+            <div class="form-group">
+                <label for="num-products">Número de Productos (Variables X):</label>
+                <input type="number" id="num-products" min="1" required>
+            </div>
+            <div class="form-group">
+                <label for="num-restrictions">Número de Restricciones (Recursos):</label>
+                <input type="number" id="num-restrictions" min="1" required>
+            </div>
+            <button type="button" id="generate-table">Generar Tabla de Datos</button>
+        </form>
+
+        <section id="objective-function" class="hidden">
+            <h2>Definición del Problema</h2>
+            <p>Función Objetivo (Z = Ganancia Máxima)</p>
+            <div id="objective-container" class="form-group">
+                <!-- Inputs dinámicos para la función objetivo -->
+            </div>
+        </section>
+
+        <section id="input-table" class="hidden">
+            <h2>Tabla de Datos</h2>
+            <div id="table-container"></div>
+            <button type="submit" id="maximize">Maximizar Ganancias</button>
+        </section>
+
+        <section id="results" class="hidden">
+            <h2>Resultados</h2>
+            <p id="optimal-solution"></p>
+            <canvas id="results-chart"></canvas>
+        </section>
+    </main>
+    <footer>
+        <p>Simulador desarrollado para el curso de Investigación Operacional</p>
+    </footer>
+    <script src="app.js"></script>
+</body>
+</html>
